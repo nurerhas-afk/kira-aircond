@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira Aircond</title>
+<style>
+  body { font-family: sans-serif; max-width: 420px; margin: 20px auto; padding: 16px; }
+  label { display: block; margin-top: 14px; }
+  input[type=number] { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+  button { width: 100%; padding: 12px; margin-top: 20px; font-size: 16px; }
+  #hasil { margin-top: 20px; font-size: 18px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h2>Kira Aircond</h2>
+
+<label>Panjang bilik (kaki)</label>
+<input type="number" id="panjang">
+
+<label>Lebar bilik (kaki)</label>
+<input type="number" id="lebar">
+
+<label>
+  <input type="checkbox" id="matahari">
+  Bilik kena matahari petang
+</label>
+
+<button onclick="kira()">Kira</button>
+
+<div id="hasil"></div>
+
+<script>
+function kira() {
+  let panjang = parseFloat(document.getElementById("panjang").value);
+  let lebar = parseFloat(document.getElementById("lebar").value);
+  let matahari = document.getElementById("matahari").checked;
+
+  let luas = panjang * lebar;
+  let btu = luas * 65;
+
+  if (matahari) {
+    btu = btu * 1.1;
+  }
+
+  let hp;
+  if (btu <= 9000) {
+    hp = "1.0 hp";
+  } else if (btu <= 12000) {
+    hp = "1.5 hp";
+  } else if (btu <= 18000) {
+    hp = "2.0 hp";
+  } else {
+    hp = "2.5 hp";
+  }
+
+  document.getElementById("hasil").innerHTML =
+    "Luas bilik: " + luas + " kaki persegi<br>" +
+    "Anggaran BTU: " + Math.round(btu) + "<br>" +
+    "Cadangan: " + hp;
+}
+</script>
+</body>
+</html>
