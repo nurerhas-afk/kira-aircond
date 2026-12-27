@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kira Aircond</title>
 <style>
-  body { font-family: sans-serif; max-width: 420px; margin: 20px auto; padding: 16px; }
-  label { display: block; margin-top: 14px; }
-  input[type=number] { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
-  button { width: 100%; padding: 12px; margin-top: 20px; font-size: 16px; }
-  #hasil { margin-top: 20px; font-size: 18px; line-height: 1.6; }
+  body { font-family: sans-serif; background: #e8f4f8; margin: 0; padding: 16px; }
+  .kad { background: white; max-width: 420px; margin: 20px auto; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  h2 { text-align: center; color: #0077b6; margin-top: 0; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input[type=number] { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 8px; margin-top: 4px; }
+  .matahari { font-weight: normal; }
+  button { width: 100%; padding: 14px; margin-top: 22px; font-size: 17px; background: #0077b6; color: white; border: none; border-radius: 8px; }
+  #hasil { margin-top: 20px; background: #caf0f8; padding: 16px; border-radius: 8px; font-size: 18px; line-height: 1.7; display: none; }
 </style>
 </head>
 <body>
-<h2>Kira Aircond</h2>
+<div class="kad">
+<h2>❄️ Kira Aircond</h2>
 
 <label>Panjang bilik (kaki)</label>
 <input type="number" id="panjang">
@@ -21,7 +25,13 @@
 <label>Lebar bilik (kaki)</label>
 <input type="number" id="lebar">
 
-<label>
+<label>Tinggi siling (kaki)</label>
+<input type="number" id="tinggi" value="10">
+
+<label>Bilangan orang</label>
+<input type="number" id="orang" value="2">
+
+<label class="matahari">
   <input type="checkbox" id="matahari">
   Bilik kena matahari petang
 </label>
@@ -29,15 +39,24 @@
 <button onclick="kira()">Kira</button>
 
 <div id="hasil"></div>
+</div>
 
 <script>
 function kira() {
   let panjang = parseFloat(document.getElementById("panjang").value);
   let lebar = parseFloat(document.getElementById("lebar").value);
+  let tinggi = parseFloat(document.getElementById("tinggi").value);
+  let orang = parseFloat(document.getElementById("orang").value);
   let matahari = document.getElementById("matahari").checked;
 
   let luas = panjang * lebar;
   let btu = luas * 65;
+
+  if (tinggi > 10) {
+    btu = btu * (1 + (tinggi - 10) * 0.05);
+  }
+
+  btu = btu + (orang * 600);
 
   if (matahari) {
     btu = btu * 1.1;
@@ -50,14 +69,18 @@ function kira() {
     hp = "1.5 hp";
   } else if (btu <= 18000) {
     hp = "2.0 hp";
-  } else {
+  } else if (btu <= 24000) {
     hp = "2.5 hp";
+  } else {
+    hp = "3.0 hp ke atas";
   }
 
-  document.getElementById("hasil").innerHTML =
-    "Luas bilik: " + luas + " kaki persegi<br>" +
-    "Anggaran BTU: " + Math.round(btu) + "<br>" +
-    "Cadangan: " + hp;
+  let hasil = document.getElementById("hasil");
+  hasil.style.display = "block";
+  hasil.innerHTML =
+    "Luas bilik: <b>" + luas + "</b> kaki persegi<br>" +
+    "Anggaran BTU: <b>" + Math.round(btu) + "</b><br>" +
+    "Cadangan: <b>" + hp + "</b>";
 }
 </script>
 </body>
