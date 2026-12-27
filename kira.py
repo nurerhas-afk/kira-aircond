@@ -1,12 +1,18 @@
 panjang = float(input("Panjang bilik (kaki): "))
 lebar = float(input("Lebar bilik (kaki): "))
+tinggi = float(input("Tinggi siling (kaki): "))
+
 luas = panjang * lebar
+btu = luas * 65 * (tinggi / 10)
 
 print("Luas bilik:", luas, "kaki persegi")
+print("Anggaran BTU:", round(btu))
 
-if luas <= 120:
+if btu <= 9000:
     print("Cadangan: 1.0 hp")
-elif luas <= 180:
+elif btu <= 12000:
     print("Cadangan: 1.5 hp")
-else:
+elif btu <= 18000:
     print("Cadangan: 2.0 hp")
+else:
+    print("Cadangan: 2.5 hp ke atas")
