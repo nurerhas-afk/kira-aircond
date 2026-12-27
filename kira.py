@@ -1,5 +1,5 @@
-panjang = 12
-lebar = 10
+panjang = float(input("Panjang bilik (kaki): "))
+lebar = float(input("Lebar bilik (kaki): "))
 luas = panjang * lebar
 
 print("Luas bilik:", luas, "kaki persegi")
