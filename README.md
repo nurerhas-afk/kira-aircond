@@ -1,2 +1,4 @@
-# kira-aircond
-Projek belajar Github dan kira hp aircond
+# Kira Aircond
+
+Projek tok untuk belajar GitHub.
+Fungsi dia kira cadangan hp aircond ikut saiz bilik.
