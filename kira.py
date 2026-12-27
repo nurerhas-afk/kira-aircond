@@ -1,10 +1,12 @@
 panjang = float(input("Panjang bilik (kaki): "))
 lebar = float(input("Lebar bilik (kaki): "))
 tinggi = float(input("Tinggi siling (kaki): "))
+matahari = input("Bilik kena matahari petang? (ya/tidak): ")
 
 luas = panjang * lebar
 btu = luas * 65 * (tinggi / 10)
-
+if matahari == "ya":
+    btu = btu * 1.1
 print("Luas bilik:", luas, "kaki persegi")
 print("Anggaran BTU:", round(btu))
 
